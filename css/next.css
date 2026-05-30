@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+#wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+#slider {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  position: relative;
+  min-width: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100vh;
+  object-fit: fill;
+  opacity: .8;
+}
+
+#prev,
+#next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  cursor: pointer;
+}
+
+#next {
+  right: 10px;
+}
+
+.slide p {
+  position: absolute;
+  color: blue;
+  padding: 16px;
+  top: 50%;
+  left: 50%;
+  background-color: rgba(219, 16, 16, 0.7);
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  animation: slideIn 6s infinite ease;
+}
+
+.slide a {
+  position: absolute;
+  color: white;
+  padding: 16px;
+  top: 70%;
+  left: 50%;
+  background-color: rgba(0, 0, 0, 0.7);
+  transform: translate(-50%, -50%);
+  font-size: 1.5rem;
+  text-decoration: none;
+  animation: floating 2s ease-in-out;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+.slide h1 {
+  display: inline-block;
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  color: yellow;
+  font-size: 3rem;
+  background-color: rgb(215, 103, 103);
+  padding: 10px;
+
+}
+
+.typing {
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation:
+    typing 3s steps(20) forwards,
+    blink 0.7s infinite;
+  border-right: 3px solid black;
+}
+#learn-more:hover:after {
+  content: ' Click to go back';
+  background-color: antiquewhite;
+  color: black;
+  padding: 5px;
+  margin-left: 10px;
+  
+}
+
+@keyframes typing {
+
+  0% {
+    width: 0;
+  }
+
+  20% {
+    width: 8ch;
+  }
+
+  40% {
+    width: 20ch;
+  }
+
+  60% {
+    width: 22ch;
+  }
+
+
+  to {
+    width: max-content;
+  }
+
+}
+
+@keyframes fade {
+
+  from {
+    opacity: .4;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+@keyframes slideIn {
+
+  from {
+    left: -500px;
+    opacity: 0;
+  }
+
+  to {
+    left: 500px;
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes floating {
+
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(50px);
+  }
+
+  80% {
+    transform: translateY(90px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes moveAndColor {
+  0% {
+    background-color: blue;
+    right: 0;
+    top: 0;
+
+  }
+
+  50% {
+    background-color: red;
+    right: 200px;
+    top: 0;
+  }
+  100% {
+    background-color: green;
+    right: 200px;
+    top: 200px;
+  }
+}
+
+.box {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background-color: chocolate;
+  top: 10%;
+  right: 10%;
+  padding: 10px;
+  color: white;
+  animation-name: moveAndColor;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}

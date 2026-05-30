@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Image Slider</title>
+</head>
+
+<body>
+  <div id="wrapper">
+    <div id="slider">
+      <div class="slide fade">
+        <img src="images/newplot.png" alt="Image 1">
+        <p>Image 1 Description</p>
+        <a href="nextSlide.html" target="_blank">Learn More</a>
+      </div>
+      <div class="slide fade">
+        <img src="images/makesite.jpg" alt="Image 2">
+        <p>Image 2 Description</p>
+      </div>
+      <div class="slide fade">
+        <img src="images/wire.png" alt="Image 3">
+        <p>Image 3 Description</p>
+      </div>
+      <div class="slide fade">
+        <img src="images/wire.png" alt="Image 3">
+        <p>Image 4 Description</p>
+      </div>
+    </div>
+    <button id="prev" onclick="otherSlide(-1)">&lt;</button>
+    <button id="next" onclick="otherSlide(1)">&gt;</button>
+    <div style="text-align:center">
+      <span class="dot" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
+      <span class="dot" onclick="currentSlide(3)"></span>
+      <span class="dot" onclick="currentSlide(4)"></span>
+    </div>
+  </div>
+
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
